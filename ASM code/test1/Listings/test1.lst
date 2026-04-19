@@ -1,0 +1,106 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000 20002000 
+                       STACK_TOP
+                               EQU              0x20002000
+    2 00000000                 AREA             RESET,CODE,READONLY
+    3 00000000 20002000        DCD              STACK_TOP
+    4 00000004 00000000        DCD              START
+    5 00000008                 ENTRY
+    6 00000008         
+    7 00000008         START
+    8 00000008 480A            LDR              R0, =0x20002010
+    9 0000000A F04F 0111       MOV              R1, #0x11
+   10 0000000E 6001            STR              R1, [R0]
+   11 00000010         
+   12 00000010 4A09            LDR              R2, =0x20002011
+   13 00000012 F04F 0322       MOV              R3, #0x22
+   14 00000016 6013            STR              R3, [R2]
+   15 00000018         
+   16 00000018 4C08            LDR              R4, =0x20002020
+   17 0000001A F04F 0533       MOV              R5, #0x33
+   18 0000001E 6025            STR              R5, [R4]
+   19 00000020         
+   20 00000020 4E07            LDR              R6, =0x20002021
+   21 00000022 F04F 0744       MOV              R7, #0x44
+   22 00000026 6037            STR              R7, [R6]
+   23 00000028         
+   24 00000028 4429            ADD              R1, R1, R5
+   25 0000002A 6001            STR              R1, [R0]
+   26 0000002C         
+   27 0000002C 443B            ADD              R3, R3, R7
+   28 0000002E 6013            STR              R3, [R2]
+   29 00000030         
+   30 00000030         DEADLOOP
+   31 00000030 E7FE            B                DEADLOOP
+   32 00000032         
+   33 00000032         END
+                       
+              00 00 20002010 
+              20002011 
+              20002020 
+              20002021 
+Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M3 --apcs=interw
+ork --depend=.\objects\test1.d -o.\objects\test1.o -I.\RTE\_Target_1 -IG:\Keil_
+v5\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include -IG:\Keil_v5\ARM\CMSIS\Incl
+ude --predefine="__MICROLIB SETA 1" --predefine="__UVISION_VERSION SETA 524" --
+predefine="STM32F10X_HD SETA 1" --list=.\listings\test1.lst test1.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+DEADLOOP 00000030
+
+Symbol: DEADLOOP
+   Definitions
+      At line 30 in file test1.s
+   Uses
+      At line 31 in file test1.s
+Comment: DEADLOOP used once
+END 00000032
+
+Symbol: END
+   Definitions
+      At line 33 in file test1.s
+   Uses
+      None
+Comment: END unused
+RESET 00000000
+
+Symbol: RESET
+   Definitions
+      At line 2 in file test1.s
+   Uses
+      None
+Comment: RESET unused
+START 00000008
+
+Symbol: START
+   Definitions
+      At line 7 in file test1.s
+   Uses
+      At line 4 in file test1.s
+Comment: START used once
+4 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Absolute symbols
+
+STACK_TOP 20002000
+
+Symbol: STACK_TOP
+   Definitions
+      At line 1 in file test1.s
+   Uses
+      At line 3 in file test1.s
+Comment: STACK_TOP used once
+1 symbol
+340 symbols in table

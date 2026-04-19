@@ -1,0 +1,2 @@
+Dependencies for Project 'test2', Target 'Target 1': (DO NOT MODIFY !)
+F (.\test2.s)(0x69E4C324)(--cpu Cortex-M3 -g --apcs=interwork -I.\RTE\_Target_1-IG:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include-IG:\Keil_v5\ARM\CMSIS\Include--pd "__UVISION_VERSION SETA 524" --pd "STM32F10X_HD SETA 1"--list .\listings\test2.lst --xref -o .\objects\test2.o --depend .\objects\test2.d)

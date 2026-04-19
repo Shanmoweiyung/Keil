@@ -1,0 +1,6 @@
+--cpu Cortex-M3
+".\objects\test2.o"
+--strict --scatter ".\Objects\test2.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\Listings\test2.map" -o .\Objects\test2.axf

@@ -1,0 +1,33 @@
+STACK_TOP EQU 0x20002000 
+	AREA RESET,CODE,READONLY 
+	DCD STACK_TOP 
+	DCD START 
+	ENTRY
+
+START
+    LDR R0, =0x20002010
+    MOV R1, #0x11
+    STR R1, [R0]
+
+    LDR R2, =0x20002011
+    MOV R3, #0x22
+    STR R3, [R2]
+
+    LDR R4, =0x20002020
+    MOV R5, #0x33
+    STR R5, [R4]
+
+    LDR R6, =0x20002021
+    MOV R7, #0x44
+    STR R7, [R6]
+
+    ADD R1, R1, R5
+    STR R1, [R0]
+
+    ADD R3, R3, R7
+    STR R3, [R2]
+
+DEADLOOP
+    B DEADLOOP
+
+END

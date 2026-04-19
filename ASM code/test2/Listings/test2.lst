@@ -1,0 +1,106 @@
+
+
+
+ARM Macro Assembler    Page 1 
+
+
+    1 00000000 20005600 
+                       STACK_TOP
+                               EQU              0x20005600
+    2 00000000                 AREA             RESET, CODE, READONLY
+    3 00000000 20005600        DCD              STACK_TOP
+    4 00000004 00000000        DCD              START
+    5 00000008                 ENTRY
+    6 00000008         START
+    7 00000008 480D            LDR              R0,=0x20005600 ;shujuqishidizhi
+                                                            
+    8 0000000A 490E            LDR              R1,=0x345DFA5B
+    9 0000000C 4A0E            LDR              R2,=0xF15C1B1B
+   10 0000000E F24C 13D9       LDR              R3,=0xC1D9
+   11 00000012 C00E            STM              R0!,{R1,R2,R3}
+   12 00000014 480A            LDR              R0,=0x20005600 ;congzhishujuqis
+                                                            hidizhi
+   13 00000016 4D0D            LDR              R5,=0X20005615 ;jieguodizhi
+   14 00000018 F04F 0100       MOV              R1,#0
+   15 0000001C F04F 0209       MOV              R2,#9
+   16 00000020 7803            LDRB             R3,[R0]
+   17 00000022         LOOP
+   18 00000022 F100 0001       ADD              R0,R0,#1
+   19 00000026 7804            LDRB             R4,[R0]
+   20 00000028 42A3            CMP              R3,R4
+   21 0000002A BF8C 4623       MOVHI            R3,R4
+   22 0000002E 461B            MOVLS            R3,R3
+   23 00000030 602B            STR              R3,[R5]
+   24 00000032 F101 0101       ADD              R1,R1,#1
+   25 00000036 428A            CMP              R2,R1
+   26 00000038 D000            BEQ              DEADLOOP
+   27 0000003A E7F2            B                LOOP
+   28 0000003C         DEADLOOP
+   29 0000003C E7FE            B                DEADLOOP
+   30 0000003E                 END                          ;Revised by @212505
+                                                            615leijunhang
+              00 00 20005600 
+              345DFA5B 
+              F15C1B1B 
+              20005615 
+Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M3 --apcs=interw
+ork --depend=.\objects\test2.d -o.\objects\test2.o -I.\RTE\_Target_1 -IG:\Keil_
+v5\ARM\PACK\Keil\STM32F1xx_DFP\2.2.0\Device\Include -IG:\Keil_v5\ARM\CMSIS\Incl
+ude --predefine="__UVISION_VERSION SETA 524" --predefine="STM32F10X_HD SETA 1" 
+--list=.\listings\test2.lst test2.s
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Relocatable symbols
+
+DEADLOOP 0000003C
+
+Symbol: DEADLOOP
+   Definitions
+      At line 28 in file test2.s
+   Uses
+      At line 26 in file test2.s
+      At line 29 in file test2.s
+
+LOOP 00000022
+
+Symbol: LOOP
+   Definitions
+      At line 17 in file test2.s
+   Uses
+      At line 27 in file test2.s
+Comment: LOOP used once
+RESET 00000000
+
+Symbol: RESET
+   Definitions
+      At line 2 in file test2.s
+   Uses
+      None
+Comment: RESET unused
+START 00000008
+
+Symbol: START
+   Definitions
+      At line 6 in file test2.s
+   Uses
+      At line 4 in file test2.s
+Comment: START used once
+4 symbols
+
+
+
+ARM Macro Assembler    Page 1 Alphabetic symbol ordering
+Absolute symbols
+
+STACK_TOP 20005600
+
+Symbol: STACK_TOP
+   Definitions
+      At line 1 in file test2.s
+   Uses
+      At line 3 in file test2.s
+Comment: STACK_TOP used once
+1 symbol
+339 symbols in table
